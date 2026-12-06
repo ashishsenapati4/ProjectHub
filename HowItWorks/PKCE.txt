@@ -1,0 +1,53 @@
+PKCE (Proof Key for Code Exchange) is an OAuth 2.0 security extension that binds an authorization request to the token exchange using a code verifier
+and code challenge, preventing authorization‑code interception attacks.
+
+Overview
+--------
+PKCE was introduced in OAuth 2.0 (RFC 7636) to secure the Authorization Code flow, especially for public clients (native apps, mobile apps, SPAs) that cannot
+safely store a client secret. 
+
+Its core purpose is to ensure that the same client that starts an OAuth login flow is the one that finishes it, blocking attackers who try to
+intercept or inject authorization codes. 
+
+Why PKCE Exists?
+----------------
+PKCE defends against:
+
+Authorization code interception — attackers capturing the code during redirect. 
+
+Code injection — malicious apps using custom URL schemes to steal codes. 
+
+CSRF‑style attacks — unauthorized apps initiating OAuth flows. 
+
+How PKCE Works?
+---------------
+Client generates a code verifier
+A random string (43–128 chars). 
+
+Client derives a code challenge
+Either plain or S256 (SHA‑256 + Base64URL). S256 is recommended. 
+
+Client sends the code challenge in the initial authorization request.
+
+Authorization server stores the challenge and returns an authorization code.
+
+Client exchanges the code for tokens, sending the code verifier.
+
+Server verifies that the verifier matches the original challenge.
+
+If it matches, tokens are issued; if not, the request is rejected. 
+
+Where PKCE Is Used?
+-------------------
+Native mobile apps (iOS, Android)
+Desktop apps
+Single‑page applications (SPAs)
+Increasingly recommended for all OAuth clients, and mandatory in OAuth 2.1. 
+
+Key Benefits
+------------
+Prevents stolen authorization codes from being redeemed.
+Removes the need for client secrets in public clients.
+Strengthens OAuth flows without changing user experience. 
+
+PKCE is now a standard security requirement for modern OAuth implementations.
